@@ -19,9 +19,10 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "ABS_Logic.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -97,6 +98,7 @@ int main(void)
 
   /* USER CODE BEGIN 1 */
 
+
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -142,12 +144,15 @@ int main(void)
 
 // ---------------------------------------------- EN ESTA PARTE VA TU LOGICA ---------------------------------------------------------
 	  // AQUI COLOCA EL CODIGO DE TU DISEÑO DE MATLAB
+	  ABS_Logic_U.wheel_speed = Get_wheel_speed();
+	  ABS_Logic_U.vehicle_speed = Get_vehicle_speed();
+	  ABS_Logic_U.break_pedal_pressed =  Get_status_brake();
 
+	  ABS_Logic_step();
 
-	  // - - - - - -  - - - - -- - - - - - - -
 
 	  // Cambia la variable test de la funcion por la salida de tu modelo de MATLAB
-	  Set_Brake_pressure_cmd(test);
+	  Set_Brake_pressure_cmd(ABS_Logic_Y.brake_pressure_cmd);
 
 // ----------------------------------------------- AQUI TERMINA TU LOGICA -------------------------------------------------------------
 
